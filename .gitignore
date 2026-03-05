@@ -3,6 +3,7 @@
 
 # Only include these
 !.gitignore
+!README.md
 !Dialect_Project/
 
 # Exclude dataset and large files
