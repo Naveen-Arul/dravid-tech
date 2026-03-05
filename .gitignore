@@ -1,0 +1,61 @@
+# Exclude everything at root level
+/*
+
+# Only include these
+!.gitignore
+!Dialect_Project/
+
+# Exclude dataset and large files
+Dialect_Based_Speech_Recognition/
+Dravid-Tech-Builders/
+aboutdataset.md
+
+# Exclude paper files (keep code only)
+Dialect_Project/paper/
+
+# Python environments - exclude everywhere
+**/.venv/
+**/venv/
+**/ENV/
+**/env/
+__pycache__/
+*.py[cod]
+.Python
+
+# Large model files
+*.pth
+*.pt
+*.h5
+*.hdf5
+*.keras
+**/models/*.pth
+**/models/*.pt
+**/models/*.h5
+
+# Processed data and results
+**/processed_audio/
+**/features/*.npy
+*.npy
+**/data/
+**/results/
+**/visualizations/
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+

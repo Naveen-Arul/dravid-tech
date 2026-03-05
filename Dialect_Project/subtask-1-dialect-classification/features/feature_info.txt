@@ -1,0 +1,16 @@
+Mel Spectrogram Feature Information
+========================================
+
+Number of samples: 5134
+Feature shape: (5134, 128, 300, 1)
+Mel bands: 128
+Time frames: 300
+Sample rate: 16000 Hz
+FFT size: 2048
+Hop length: 512
+
+Dialect encoding:
+  0: Central (885 samples)
+  1: Northern (1696 samples)
+  2: Southern (1427 samples)
+  3: Western (1126 samples)

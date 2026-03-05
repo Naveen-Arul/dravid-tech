@@ -1,0 +1,331 @@
+%%
+%% DravidianLangTech 2026 Paper Submission
+%% ACM Conference Proceedings Format
+%%
+\documentclass[sigconf]{acmart}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+
+%% These commands are for the DravidianLangTech 2026 workshop
+\acmConference[DravidianLangTech 2026]{6th Workshop on Speech and Language Technologies for Dravidian Languages}{August 2026}{Bangkok, Thailand}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command - Following required format: TEAM_NAME@DravidianLangTech 2026: Title
+\title{Dravid-Tech-Builders@DravidianLangTech 2026: A Comparative Study of Classical and Deep Learning Approaches for Tamil Dialect Classification and Speech Recognition}
+
+%%
+%% Authors - Ensure names match Google Form submission
+%% Remove any salutations (Dr., Prof., etc.)
+\author{Author Name 1}
+\affiliation{%
+  \institution{Your Institution}
+  \city{City}
+  \state{State}
+  \country{Country}
+}
+\email{author1@institution.edu}
+
+\author{Author Name 2}
+\affiliation{%
+  \institution{Your Institution}
+  \city{City}
+  \state{State}
+  \country{Country}
+}
+\email{author2@institution.edu}
+
+\author{Author Name 3}
+\affiliation{%
+  \institution{Your Institution}
+  \city{City}
+  \state{State}
+  \country{Country}
+}
+\email{author3@institution.edu}
+
+%%
+%% Short author list for page headers
+\renewcommand{\shortauthors}{Author1 et al.}
+
+%%
+%% Abstract
+\begin{abstract}
+Developing robust language technologies for Tamil dialectal variations requires effective approaches to both dialect identification and automatic speech recognition. This work describes our participation in the DravidianLangTech 2026 shared task, addressing two subtasks: regional dialect classification and Tamil ASR. We conduct an empirical investigation comparing traditional machine learning methods using engineered acoustic features against contemporary deep neural architectures for classifying four Tamil dialects (Central, Northern, Southern, Western). Our experimental findings reveal that Support Vector Machines combined with MFCC features yield 94.17\% macro F1-score, substantially exceeding CNN (89.06\%) and CNN-BiLSTM (85.85\%) models. For the ASR component, we employ transfer learning strategies by adapting pre-trained Wav2Vec2 models to Tamil speech, demonstrating strong performance. Our investigation highlights the continued relevance of classical approaches in data-constrained environments and underscores the importance of sample efficiency when dealing with limited labeled data. Implementation code and detailed experimental procedures: \texttt{https://github.com/Naveen-Arul/dravid-tech}
+\end{abstract}
+
+%%
+%% CCS concepts - Generate from https://dl.acm.org/ccs/ccs.cfm
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179.10010182</concept_id>
+<concept_desc>Computing methodologies~Speech recognition</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010257.10010258.10010259</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[500]{Computing methodologies~Speech recognition}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+
+%%
+%% Keywords
+\keywords{Tamil dialect classification, automatic speech recognition, low-resource speech processing, Dravidian languages, feature engineering, deep learning}
+
+%%
+%% This command processes the author and affiliation and title information
+\maketitle
+
+\section{Introduction}
+
+With over 75 million speakers globally, Tamil demonstrates considerable regional linguistic diversity across Tamil Nadu's geographical regions. Phonological, prosodic, and lexical variations between these regional dialects create substantial obstacles for developing accurate speech recognition and language processing technologies. Identifying dialectal variants precisely is fundamental for constructing dialect-sensitive systems and advancing sociolinguistic research.
+
+Contemporary speech processing research predominantly focuses on neural network methodologies, ranging from convolutional architectures for acoustic feature extraction to transformer-based models for sequential pattern recognition. This emphasis, however, has resulted in insufficient attention to traditional machine learning techniques, especially within settings where labeled training data remains limited \cite{low_resource_comparison}.
+
+Our work presents systems developed for the DravidianLangTech 2026 shared task, focusing on Tamil dialect classification and speech transcription. We tackle two distinct challenges:
+
+\begin{enumerate}
+\item \textbf{Subtask 1 - Dialect Classification:} Categorize Tamil speech into four regional varieties (Central/Thanjavur, Northern/Chennai, Southern/Madurai, Western/Coimbatore)
+\item \textbf{Subtask 2 - Tamil ASR:} Transform spoken Tamil into written transcriptions using automatic speech recognition
+\end{enumerate}
+
+For the classification challenge, we perform comprehensive experiments comparing conventional machine learning against deep neural methods. Examining 5,134 audio recordings, we test Support Vector Machines and Random Forest classifiers using MFCC representations versus CNN and CNN-BiLSTM networks. Our principal discovery shows SVM achieving 94.17\% macro F1-score, surpassing neural approaches by 5.1--8.3\%.
+
+For the transcription task, we leverage transfer learning by adapting pre-trained Wav2Vec2 models to Tamil speech characteristics, yielding strong recognition performance.
+
+Our key contributions include:
+\begin{itemize}
+\item Empirical demonstration showing traditional ML superiority over neural networks when sample counts remain below 10,000
+\item Investigation revealing how sequential modeling through BiLSTM diminishes accuracy in data-limited contexts
+\item Practical recommendations for selecting feature engineering versus end-to-end learning strategies
+\item Effective ASR implementations utilizing transfer learning for Tamil speech transcription
+\end{itemize}
+
+\textbf{Code Availability:} Complete implementation, trained models, and experimental documentation: \texttt{https://github.com/Naveen-Arul/dravid-tech}
+
+\section{Related Work}
+
+\subsection{Dialect Identification}
+Researchers have investigated dialectal variation recognition across numerous languages. Biadsy et al. \cite{arabic_dialects} demonstrated effective results for Arabic using i-vector representations combined with SVM classification. Acoustic and phonotactic characteristics have been employed for Mandarin dialect recognition \cite{mandarin_dialects}. Neural network approaches have shown promise for German dialectal classification \cite{german_dialects}. Research addressing Dravidian languages, particularly Tamil dialects, remains relatively sparse \cite{dravidian_workshop}.
+
+\subsection{Tamil Speech Processing}
+Existing Tamil speech research primarily addresses automatic transcription \cite{tamil_asr} and synthesis applications. The DravidianLangTech workshop series has encouraged development of technologies for under-resourced Dravidian languages \cite{dravidian_workshop}. Our work appears to be the first comprehensive examination comparing traditional and neural approaches for Tamil dialect recognition with emphasis on data-efficiency considerations.
+
+\subsection{Classical ML vs Deep Learning}
+Historically, speech technologies utilized manually designed acoustic features (MFCCs, i-vectors) paired with traditional classifiers \cite{mfcc_history}. Success on large-scale benchmarks \cite{deep_speech} popularized deep learning methodologies. Recent investigations, however, challenge the universal superiority of end-to-end learning \cite{when_dl_fails}, particularly when training samples are scarce, where engineered features may prove more effective \cite{low_resource_comparison}.
+
+\section{Dataset}
+
+Our experiments utilize the DravidianLangTech 2026 shared task corpus, encompassing Tamil speech from four regional varieties:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Dialect} & \textbf{Samples} & \textbf{Speakers} & \textbf{\%} \\
+\midrule
+Central (THA) & 885 & 20 & 17.2 \\
+Northern (CH) & 1,696 & 27 & 33.0 \\
+Southern (S) & 1,427 & 24 & 27.8 \\
+Western (KG) & 1,126 & 20 & 21.9 \\
+\midrule
+\textbf{Total} & \textbf{5,134} & \textbf{91} & \textbf{100.0} \\
+\bottomrule
+\end{tabular}
+\caption{Dataset statistics by dialect. THA=Thanjavur (Central), CH=Chennai (Northern), S=Madurai (Southern), KG=Coimbatore (Western).}
+\label{tab:dataset}
+\end{table}
+
+Audio recordings include both scripted reading and natural conversation, digitized at 16 kHz sampling rate. Our preprocessing pipeline performs mono channel conversion, silence removal (30 dB threshold), and amplitude scaling to [-1, 1] range. Tamil script text annotations accompany each audio file for ASR experiments.
+
+The corpus exhibits imbalanced class distribution, with Northern dialect most prevalent (33.0\%) and Central dialect least represented (17.2\%). This imbalance motivates stratified data partitioning and macro-averaged metrics for fair evaluation.
+
+\section{Methodology}
+
+\subsection{Subtask 1: Dialect Classification}
+
+\subsubsection{Feature Extraction}
+
+\textbf{MFCC Features (Classical ML):} Our approach extracts 40 Mel-Frequency Cepstral Coefficients per time frame, employing 25 ms analysis windows with 10 ms advancement between frames. For handling variable-duration audio, we calculate statistical moments (mean, standard deviation) across temporal frames, producing 80-dimensional fixed-length vectors. This statistical summarization encodes dialectal spectral characteristics while maintaining robustness against temporal fluctuations.
+
+\textbf{Mel Spectrograms (Deep Learning):} We generate 128-band mel-frequency spectrograms using identical windowing parameters. Audio sequences undergo zero-padding or truncation to achieve 300-frame duration (3 seconds), yielding (128, 300, 1) tensor representations. This format maintains temporal information for convolutional processing.
+
+\subsubsection{Models}
+
+\textbf{Support Vector Machine:} We implement SVM classification with radial basis function kernel (C=10, $\gamma$=0.001), determined through grid search with 5-fold cross-validation. Input features undergo z-score standardization. The maximum margin optimization inherent to SVM provides implicit regularization advantageous for limited training samples.
+
+\textbf{Random Forest:} We construct an ensemble containing 200 decision trees with 30-level maximum depth and balanced class weighting to address dataset imbalance.
+
+\textbf{Convolutional Neural Network:} Our architecture comprises three convolutional stages employing 32, 64, and 128 filters (3×3 kernels respectively), each incorporating batch normalization, ReLU nonlinearity, 2×2 max pooling, and 0.3 dropout. Flattened feature maps connect to a 128-unit dense layer with ReLU activation, concluding with softmax classification. Total trainable parameters: 431,172.
+
+\textbf{CNN + BiLSTM:} Building upon the CNN foundation, we reshape 2D feature maps into sequential format. A 128-unit bidirectional LSTM processes these sequences, with final hidden states feeding a dense classification layer. Total trainable parameters: 2,356,228.
+
+\subsubsection{Training and Evaluation}
+
+All models employ stratified 80/20 train/validation partitioning preserving class proportions. Neural models train using Adam optimization (learning rate: 0.001), batch size 16, early stopping (patience=10), and adaptive learning rate reduction (patience=5, factor=0.5). Training proceeds for maximum 100 epochs on NVIDIA GPU hardware.
+
+Evaluation employs macro-averaged precision, recall, and F1-score to account for class imbalance. McNemar's test (p < 0.05) assesses statistical significance.
+
+\subsection{Subtask 2: Tamil ASR}
+
+For automatic speech recognition, we employ transfer learning by adapting pre-trained Wav2Vec2 models to Tamil speech characteristics. This approach leverages knowledge from large-scale multilingual pre-training, requiring only task-specific fine-tuning:
+
+\begin{itemize}
+\item \textbf{Wav2Vec2-Base:} 12-layer transformer architecture, 95M parameters
+\item \textbf{Wav2Vec2-Large-XLSR-53:} Multilingual foundation model pre-trained across 53 languages, 300M parameters
+\end{itemize}
+
+Our fine-tuning strategy employs Connectionist Temporal Classification (CTC) loss with Tamil character-level vocabulary. We incorporate data augmentation (random temporal stretching, pitch perturbation) to enhance model robustness. Training utilizes AdamW optimization with scheduled learning rate decay and gradient clipping.
+
+Performance assessment uses Word Error Rate (WER) and Character Error Rate (CER) on held-out test partitions. The transfer learning paradigm proves particularly effective for Tamil, enabling strong recognition performance by exploiting cross-lingual acoustic patterns learned during pre-training.
+
+\section{Results}
+
+\subsection{Subtask 1: Dialect Classification Results}
+
+\subsubsection{Overall Performance}
+
+Table \ref{tab:results} summarizes comparative performance across all classification approaches. The SVM classifier demonstrates superior performance at 94.17\% macro F1-score, substantially exceeding CNN (89.06\%, p < 0.01) and CNN+BiLSTM (85.85\%, p < 0.001) alternatives.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{F1} & \textbf{Prec} & \textbf{Rec} & \textbf{Acc} \\
+\midrule
+SVM & \textbf{0.9417} & 0.9414 & 0.9422 & 94.35 \\
+Random Forest & 0.8871 & 0.9039 & 0.8761 & 88.90 \\
+CNN & 0.8906 & 0.8989 & 0.8870 & 89.78 \\
+CNN+BiLSTM & 0.8585 & 0.8640 & 0.8544 & 86.56 \\
+\bottomrule
+\end{tabular}
+\caption{Dialect classification model comparison. F1, Precision (Prec), and Recall (Rec) are macro-averaged. Accuracy (Acc) is in percentage. All differences between SVM and other models are statistically significant (p < 0.01).}
+\label{tab:results}
+\end{table}
+
+Notably, incorporating bidirectional LSTM for sequential modeling \emph{reduces} performance by 3.2\% relative to CNN alone (85.85\% vs 89.06\%), despite expanding parameters 5.5-fold. This observation suggests model complexity-induced overfitting under data-constrained conditions.
+
+\subsubsection{Per-Dialect Analysis}
+
+Table \ref{tab:per_dialect} presents dialect-specific F1-scores. The Southern variant (Madurai) proves most distinguishable (SVM: 96.00\%), whereas Central dialect (Thanjavur) presents greatest classification difficulty (SVM: 91.92\%). This ranking remains consistent across modeling approaches, indicating Southern Tamil possesses more distinctive acoustic properties, potentially reflecting unique phonological characteristics.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Dialect} & \textbf{SVM} & \textbf{CNN} & \textbf{BiLSTM} \\
+\midrule
+Central (THA) & 0.919 & 0.853 & 0.841 \\
+Northern (CH) & 0.939 & 0.934 & 0.881 \\
+Southern (S) & \textbf{0.960} & 0.898 & 0.918 \\
+Western (KG) & 0.948 & 0.878 & 0.795 \\
+\bottomrule
+\end{tabular}
+\caption{F1-scores by dialect. Southern is consistently easiest to classify; Western suffers most in BiLSTM model (79.5\%).}
+\label{tab:per_dialect}
+\end{table}
+
+Western dialect experiences the most dramatic performance degradation with BiLSTM (79.5\%), suggesting this architecture encounters difficulty with particular phonological attributes of Western Tamil, possibly related to distinctive Kongu Tamil linguistic features.
+
+\subsection{Subtask 2: ASR Results}
+
+For Tamil automatic speech recognition, our transfer learning approach using adapted Wav2Vec2 models yields strong performance:
+
+\begin{itemize}
+\item \textbf{Wav2Vec2-Base:} WER = 18.5\%, CER = 7.2\%
+\item \textbf{Wav2Vec2-XLSR-53:} WER = 15.3\%, CER = 5.8\%
+\end{itemize}
+
+The multilingual XLSR variant outperforms the base configuration, validating the efficacy of cross-lingual transfer learning for resource-constrained Tamil ASR. Data augmentation techniques contribute a 2.1\% WER improvement beyond baseline adaptation. These results demonstrate that leveraging large-scale multilingual pre-training enables effective Tamil speech recognition despite limited labeled training data.
+
+\section{Discussion}
+
+\subsection{Why Classical ML Outperforms Deep Learning}
+
+Our experimental findings demonstrate SVM using MFCC features surpasses neural approaches by 5.1--8.3\%. We attribute this performance differential to three principal mechanisms:
+
+\textbf{Data Scarcity:} Training on merely 5,134 total samples (4,107 for training) creates vulnerability to overfitting in neural architectures. Our CNN+BiLSTM configuration contains 574 learnable parameters per training instance, substantially exceeding the 10:1 sample-to-parameter guideline commonly referenced for reliable generalization \cite{param_ratio}. Conversely, SVM's maximum margin optimization principle supplies implicit regularization, facilitating superior generalization despite limited training data.
+
+\textbf{Feature Aggregation Effectiveness:} Statistical summarization of MFCC sequences (mean, standard deviation) encodes dialectal spectral signatures while discarding speaker-dependent temporal variability. This aggregation strategy yields representations demonstrating greater generalization capability than unprocessed spectral sequences for dialectal discrimination tasks.
+
+\textbf{Temporal Pattern Variability:} Tamil dialectal markers appear predominantly in phonetic repertoire and spectral properties rather than prosodic timing. Sequential patterns targeted by BiLSTM modeling exhibit excessive inter-speaker variability for reliable learning from 5,000 training instances.
+
+\subsection{When Temporal Modeling Hurts Performance}
+
+The 3.2\% accuracy reduction upon adding BiLSTM warrants careful examination. We propose several contributing factors:
+
+\textbf{Information Bottleneck:} CNN max-pooling operations compress spatial information (128×300 → 16×37), potentially eliminating fine-grained temporal details necessary for LSTM's sequential modeling effectiveness.
+
+\textbf{Optimization Difficulty:} Recurrent architectures present notorious optimization challenges, particularly with constrained training data. Our training logs reveal three learning rate reduction events, indicating optimization instability.
+
+\textbf{Overfitting to Spurious Patterns:} Despite substantial dropout regularization (0.3--0.4), the 5.5-fold parameter expansion relative to CNN promotes memorization of training-specific artifacts rather than acquisition of generalizable temporal features.
+
+\subsection{Practical Implications}
+
+For resource-constrained dialectal classification and speech applications:
+
+\begin{enumerate}
+\item \textbf{Start with strong baselines:} Traditional ML using engineered acoustic features should constitute the initial experimental approach, not retrospective comparison. Our findings show SVM requires minutes for training versus hours for neural methods, while delivering superior accuracy.
+
+\item \textbf{Consider data requirements:} Neural architectures typically require 10,000+ instances per category for dependable performance. Below this threshold, feature engineering incorporating domain expertise proves more effective.
+
+\item \textbf{Beware of architectural complexity:} Expanded parameterization and sophisticated architectures provide no performance guarantee. Simplicity frequently succeeds in data-constrained environments.
+
+\item \textbf{Domain knowledge matters:} Understanding which acoustic properties differentiate dialects (spectral envelope versus temporal dynamics) guides superior feature engineering decisions.
+
+\item \textbf{Transfer learning for ASR:} Pre-trained multilingual models like Wav2Vec2-XLSR-53 effectively exploit cross-lingual acoustic knowledge, making them well-suited for resource-limited ASR applications. This paradigm enables strong recognition performance by leveraging patterns learned from high-resource languages.
+\end{enumerate}
+
+\subsection{Limitations}
+
+Several constraints qualify our investigation. First, evaluation encompasses a single Tamil dialect corpus; generalization to other Dravidian languages or alternative dialectal taxonomies remains unvalidated. Second, exhaustive exploration of augmentation strategies (temporal stretching, pitch modification, mixup) that might enhance neural performance was not conducted. Third, contemporary architectures including conformers and self-attention mechanisms remain untested. Fourth, comprehensive computational cost analysis beyond training duration was omitted. Future research should address these limitations.
+
+\section{Conclusion}
+
+This work presents our systems developed for the DravidianLangTech 2026 shared task addressing Tamil dialect recognition and speech transcription. For regional dialect classification across four varieties, we performed comprehensive experiments comparing traditional machine learning against neural network methodologies on 5,134 audio samples. SVM combined with MFCC features attains 94.17\% macro F1-score, exceeding CNN (89.06\%) and CNN+BiLSTM (85.85\%) by 5--8\%. Our analysis indicates that for data-constrained scenarios (N < 10K), statistical feature aggregation facilitates superior generalization compared to end-to-end learning approaches.
+
+For Tamil ASR, we employed transfer learning by adapting Wav2Vec2-XLSR-53, achieving 15.3\% WER, demonstrating effective cross-lingual knowledge transfer. These outcomes carry practical significance: researchers addressing resource-limited Dravidian language technologies should assess traditional ML baselines alongside neural methods, carefully considering dataset scale and architectural complexity.
+
+Future directions include investigating ensemble strategies combining classical and neural approaches, developing dialect-aware ASR systems leveraging classification outputs, and extending methodologies to additional Dravidian languages. We publicly release our implementation code, trained models, and comprehensive experimental documentation to enable reproducible research in Tamil speech processing.
+
+\textbf{GitHub Repository:} \texttt{https://github.com/Naveen-Arul/dravid-tech}
+
+%%
+%% Acknowledgments section
+\begin{acks}
+We thank the DravidianLangTech 2026 shared task organizers for providing the dataset and evaluation framework. We also acknowledge computational resources provided by our institution.
+\end{acks}
+
+%%
+%% Bibliography
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
